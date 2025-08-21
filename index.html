@@ -32,117 +32,50 @@
             color: white;
             padding: 40px;
             text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .header::before {
-            content: '📊📈📋🔍💡';
-            position: absolute;
-            top: 50%;
-            left: -100px;
-            transform: translateY(-50%);
-            font-size: 60px;
-            opacity: 0.1;
-            animation: float 6s ease-in-out infinite;
-        }
-
-        .header::after {
-            content: '🎯📱💻📊🚀';
-            position: absolute;
-            top: 50%;
-            right: -100px;
-            transform: translateY(-50%);
-            font-size: 60px;
-            opacity: 0.1;
-            animation: float 6s ease-in-out infinite reverse;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(-50%) translateX(0); }
-            50% { transform: translateY(-50%) translateX(20px); }
         }
 
         h1 {
             font-size: 2.5em;
             margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
 
         .subtitle {
             font-size: 1.2em;
             opacity: 0.9;
-            font-weight: 300;
         }
 
-        .activity-nav {
+        .nav-tabs {
             display: flex;
-            justify-content: center;
-            gap: 12px;
-            padding: 25px;
             background: #f8f9fa;
-            flex-wrap: wrap;
+            border-bottom: 3px solid #dee2e6;
         }
 
-        .nav-btn {
-            padding: 10px 16px;
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
             border: none;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
+            background: #f8f9fa;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-weight: 600;
+            transition: all 0.3s;
         }
 
-        .nav-btn.process {
-            background: linear-gradient(135deg, #4ecdc4, #44a08d);
-            color: white;
+        .tab-btn.active {
+            background: white;
+            border-bottom: 3px solid #4ecdc4;
         }
 
-        .nav-btn.research-types {
-            background: linear-gradient(135deg, #fa709a, #fee140);
-            color: white;
+        .tab-btn:hover {
+            background: #e9ecef;
         }
 
-        .nav-btn.objectives {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-        }
-
-        .nav-btn.design {
-            background: linear-gradient(135deg, #f093fb, #f5576c);
-            color: white;
-        }
-
-        .nav-btn.data-sources {
-            background: linear-gradient(135deg, #56ab2f, #a8e6cf);
-            color: white;
-        }
-
-        .nav-btn.game {
-            background: linear-gradient(135deg, #ff7b7b, #667eea);
-            color: white;
-        }
-
-        .nav-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-        }
-
-        .content-section {
+        .tab-content {
             display: none;
             padding: 40px;
-            animation: fadeIn 0.5s ease-in;
         }
 
-        .content-section.active {
+        .tab-content.active {
             display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         .concept-card {
@@ -151,213 +84,6 @@
             padding: 30px;
             border-radius: 15px;
             margin-bottom: 30px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-
-        .concept-card.research-types {
-            background: linear-gradient(135deg, #fa709a, #fee140);
-        }
-
-        .concept-card.objectives {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-        }
-
-        .concept-card.design {
-            background: linear-gradient(135deg, #f093fb, #f5576c);
-        }
-
-        .concept-card.data-sources {
-            background: linear-gradient(135deg, #56ab2f, #a8e6cf);
-        }
-
-        .concept-title {
-            font-size: 2em;
-            margin-bottom: 15px;
-            text-align: center;
-        }
-
-        .examples-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .example-card {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            border-left: 5px solid #4ecdc4;
-            transition: transform 0.3s ease;
-        }
-
-        .example-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .game-container {
-            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
-            padding: 40px;
-            border-radius: 20px;
-            margin: 20px 0;
-        }
-
-        .scenario-card {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            margin: 20px 0;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: 3px solid transparent;
-        }
-
-        .scenario-card:hover {
-            transform: translateY(-3px);
-            border-color: #667eea;
-        }
-
-        .scenario-card.selected-exploratory {
-            border-color: #4ecdc4;
-            background: linear-gradient(135deg, #4ecdc4, #44a08d);
-            color: white;
-        }
-
-        .scenario-card.selected-descriptive {
-            border-color: #fa709a;
-            background: linear-gradient(135deg, #fa709a, #fee140);
-            color: white;
-        }
-
-        .scenario-card.selected-causal {
-            border-color: #667eea;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-        }
-
-        .scenario-card.selected-secondary {
-            border-color: #56ab2f;
-            background: linear-gradient(135deg, #56ab2f, #a8e6cf);
-            color: white;
-        }
-
-        .scenario-card.selected-primary {
-            border-color: #f093fb;
-            background: linear-gradient(135deg, #f093fb, #f5576c);
-            color: white;
-        }
-
-        .btn {
-            padding: 12px 25px;
-            border: none;
-            border-radius: 25px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin: 10px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-        }
-
-        .btn-success {
-            background: linear-gradient(135deg, #56ab2f, #a8e6cf);
-            color: white;
-        }
-
-        .results {
-            margin-top: 30px;
-            padding: 25px;
-            border-radius: 15px;
-            display: none;
-        }
-
-        .results.show {
-            display: block;
-            animation: slideIn 0.5s ease;
-        }
-
-        @keyframes slideIn {
-            from { transform: translateX(-100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-
-        .score {
-            font-size: 2em;
-            text-align: center;
-            margin: 20px 0;
-            padding: 20px;
-            border-radius: 15px;
-            background: linear-gradient(135deg, #56ab2f, #a8e6cf);
-            color: white;
-        }
-
-        .instructions {
-            background: #e8f4f8;
-            padding: 25px;
-            border-radius: 15px;
-            margin-bottom: 30px;
-            border-left: 5px solid #4ecdc4;
-        }
-
-        .timer {
-            text-align: center;
-            font-size: 1.5em;
-            color: #667eea;
-            margin: 20px 0;
-            font-weight: bold;
-        }
-
-        .category-legend {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 10px;
-            margin: 20px 0;
-            padding: 20px;
-            background: rgba(255,255,255,0.8);
-            border-radius: 15px;
-        }
-
-        .legend-item {
-            padding: 8px;
-            border-radius: 8px;
-            text-align: center;
-            font-weight: bold;
-            color: white;
-            font-size: 12px;
-        }
-
-        .legend-exploratory {
-            background: linear-gradient(135deg, #4ecdc4, #44a08d);
-        }
-
-        .legend-descriptive {
-            background: linear-gradient(135deg, #fa709a, #fee140);
-        }
-
-        .legend-causal {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-        }
-
-        .legend-secondary {
-            background: linear-gradient(135deg, #56ab2f, #a8e6cf);
-        }
-
-        .legend-primary {
-            background: linear-gradient(135deg, #f093fb, #f5576c);
-        }
-
-        .deep-dive {
-            background: rgba(255,255,255,0.9);
-            padding: 30px;
-            border-radius: 15px;
-            margin: 20px 0;
-            line-height: 1.6;
         }
 
         .process-steps {
@@ -389,94 +115,216 @@
             font-weight: bold;
             font-size: 18px;
         }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .example-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #4ecdc4;
+        }
+
+        .game-area {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .scenario {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .scenario:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .scenario.primary {
+            border-color: #f093fb;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+        }
+
+        .scenario.secondary {
+            border-color: #56ab2f;
+            background: linear-gradient(135deg, #56ab2f, #a8e6cf);
+            color: white;
+        }
+
+        .scenario.exploratory {
+            border-color: #4ecdc4;
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            color: white;
+        }
+
+        .scenario.descriptive {
+            border-color: #fa709a;
+            background: linear-gradient(135deg, #fa709a, #fee140);
+            color: white;
+        }
+
+        .scenario.causal {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .game-controls {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            margin: 5px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #56ab2f, #a8e6cf);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .results {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .score {
+            font-size: 1.5em;
+            text-align: center;
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #56ab2f, #a8e6cf);
+            color: white;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .timer {
+            text-align: center;
+            font-size: 1.2em;
+            color: #667eea;
+            margin: 15px 0;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>🔍 Marketing Research Process Mastery 🔍</h1>
-            <p class="subtitle">Navigate from Problem to Actionable Insights</p>
+            <h1>🔍 Marketing Research Process Mastery</h1>
+            <p class="subtitle">Master the 5-Step Process and Key Concepts</p>
         </div>
 
-        <div class="activity-nav">
-            <button class="nav-btn process" onclick="showSection('process')">📋 Process Overview</button>
-            <button class="nav-btn research-types" onclick="showSection('research-types')">🔍 Research Types</button>
-            <button class="nav-btn objectives" onclick="showSection('objectives')">🎯 SMART Objectives</button>
-            <button class="nav-btn data-sources" onclick="showSection('data-sources')">📊 Data Sources</button>
-            <button class="nav-btn game" onclick="showSection('game')">🎮 Challenge Game</button>
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('overview')">📋 Process Overview</button>
+            <button class="tab-btn" onclick="showTab('types')">🔍 Research Types</button>
+            <button class="tab-btn" onclick="showTab('sources')">📊 Data Sources</button>
+            <button class="tab-btn" onclick="showTab('game1')">🎮 Sources Game</button>
+            <button class="tab-btn" onclick="showTab('game2')">🎯 Types Game</button>
         </div>
 
-        <div id="process" class="content-section active">
+        <div id="overview" class="tab-content active">
             <div class="concept-card">
-                <h2 class="concept-title">📋 The Marketing Research Process</h2>
-                <p style="text-align: center; font-size: 1.2em; line-height: 1.8;">
+                <h2 style="text-align: center; margin-bottom: 15px;">📋 The 5-Step Market Research Process</h2>
+                <p style="text-align: center; font-size: 1.1em;">
                     "Making decisions without research is like steering a ship without a compass"
                 </p>
-            </div>
-
-            <div class="deep-dive">
-                <h3 style="color: #4ecdc4; margin-bottom: 20px;">🧭 Why Process Matters</h3>
-                <p><strong>Research is purposeful:</strong> We collect facts, information, and data to draw meaningful conclusions. But data is only powerful if it's done right - it must be <strong>valid</strong> (measures what you think it's measuring), <strong>reliable</strong> (consistent results), and <strong>interpreted correctly</strong> (numbers need context).</p>
-                
-                <p><strong>Netflix Example:</strong> They collect viewing data, but they verify it's valid (actual viewing behavior), reliable (patterns consistent across devices), and interpret it in context to decide what content to produce and which thumbnails to show you.</p>
             </div>
 
             <div class="process-steps">
                 <div class="step-card">
                     <div class="step-number">1</div>
-                    <h4>Define the Problem</h4>
-                    <p>Separate cause, problem, and symptom. Research problem ≠ Business problem</p>
+                    <h4>Define the Problem and Research Objectives</h4>
+                    <p>Separate cause, problem, symptom. Set SMART objectives</p>
                 </div>
                 <div class="step-card">
                     <div class="step-number">2</div>
-                    <h4>Set SMART Objectives</h4>
-                    <p>Specific, Measurable, Attainable, Realistic, Time-bound</p>
+                    <h4>Develop the Research Plan</h4>
+                    <p>Choose data sources, research types, and methods</p>
                 </div>
                 <div class="step-card">
                     <div class="step-number">3</div>
-                    <h4>Design Research Plan</h4>
-                    <p>Secondary → Primary Qualitative → Primary Quantitative</p>
+                    <h4>Collect the Information</h4>
+                    <p>Execute data collection using chosen methods</p>
                 </div>
                 <div class="step-card">
                     <div class="step-number">4</div>
-                    <h4>Collect Data</h4>
-                    <p>Execute your plan with appropriate methods</p>
+                    <h4>Analyze the Information</h4>
+                    <p>Find patterns, check validity, ensure significance</p>
                 </div>
                 <div class="step-card">
                     <div class="step-number">5</div>
-                    <h4>Analyze & Interpret</h4>
-                    <p>Find patterns, check validity, ensure statistical significance</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-number">6</div>
-                    <h4>Report & Apply</h4>
+                    <h4>Present the Findings</h4>
                     <p>Tell a story, make recommendations, drive action</p>
                 </div>
             </div>
 
-            <div class="examples-grid">
-                <div class="example-card">
-                    <h3>🍎 Problem Definition Example</h3>
-                    <p><strong>Cause:</strong> Apple releases iPhone with better camera<br>
-                    <strong>Problem:</strong> Rival phone sales drop 20%<br>
-                    <strong>Symptom:</strong> Retailers reduce shelf space<br><br>
-                    <em>Treating the symptom (rebates) won't fix the real problem!</em></p>
-                </div>
-                <div class="example-card">
-                    <h3>🚗 Tesla Research Sequence</h3>
-                    <p><strong>Secondary:</strong> Industry reports on EV adoption<br>
-                    <strong>Qualitative:</strong> Focus groups with current owners<br>
-                    <strong>Quantitative:</strong> National survey on feature interest<br><br>
-                    <em>Logical progression from broad to specific!</em></p>
-                </div>
+            <div style="background: rgba(255,255,255,0.9); padding: 25px; border-radius: 15px; line-height: 1.6;">
+                <h3 style="color: #4ecdc4; margin-bottom: 15px;">🎯 Key Decision Points</h3>
+                <p><strong>Steps 2-3 involve two critical choices:</strong></p>
+                <p><strong>• Data Sources:</strong> Primary (new data) vs Secondary (existing data)</p>
+                <p><strong>• Research Types:</strong> Exploratory (learn) vs Descriptive (measure) vs Causal (test)</p>
+                <p><strong>Example:</strong> Tesla might use Secondary Descriptive research (industry reports to measure market size) followed by Primary Causal research (A/B testing new features).</p>
             </div>
         </div>
 
-        <div id="research-types" class="content-section">
-            <div class="concept-card research-types">
-                <h2 class="concept-title">🔍 Three Types of Research</h2>
-                <p style="text-align: center; font-size: 1.1em; line-height: 1.8;">
-                    Choose the right approach based on what you need to discover
+        <div id="types" class="tab-content">
+            <div class="concept-card" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+                <h2 style="text-align: center; margin-bottom: 15px;">🔍 Research Types (Purpose)</h2>
+                <p style="text-align: center; font-size: 1.1em;">
+                    Choose based on what you need to discover
                 </p>
             </div>
 
@@ -508,40 +356,11 @@
             </div>
         </div>
 
-        <div id="objectives" class="content-section">
-            <div class="concept-card objectives">
-                <h2 class="concept-title">🎯 SMART Research Objectives</h2>
-                <p style="text-align: center; font-size: 1.2em; line-height: 1.8;">
-                    Specific • Measurable • Attainable • Realistic • Time-bound
-                </p>
-            </div>
-
-            <div class="examples-grid">
-                <div class="example-card" style="border-left-color: #667eea;">
-                    <h3>✅ SMART Example</h3>
-                    <p><strong>Specific:</strong> Identify factors influencing upgrade decisions<br>
-                    <strong>Measurable:</strong> Top three factors, ranked by importance<br>
-                    <strong>Attainable:</strong> 2,000 existing customers (realistic sample)<br>
-                    <strong>Realistic:</strong> Online survey (feasible method)<br>
-                    <strong>Time-bound:</strong> Complete in Q2</p>
-                </div>
-                <div class="example-card" style="border-left-color: #667eea;">
-                    <h3>❌ Not SMART</h3>
-                    <p><strong>"Learn about customer satisfaction"</strong><br><br>
-                    <strong>Problems:</strong><br>
-                    • Too vague (satisfaction with what?)<br>
-                    • Not measurable (how will you know you learned?)<br>
-                    • No timeline (when will this happen?)<br>
-                    • No method specified (how will you learn?)</p>
-                </div>
-            </div>
-        </div>
-
-        <div id="data-sources" class="content-section">
-            <div class="concept-card data-sources">
-                <h2 class="concept-title">📊 Data Sources & Methods</h2>
-                <p style="text-align: center; font-size: 1.2em; line-height: 1.8;">
-                    Knowing where and how to collect the right data
+        <div id="sources" class="tab-content">
+            <div class="concept-card" style="background: linear-gradient(135deg, #56ab2f, #a8e6cf);">
+                <h2 style="text-align: center; margin-bottom: 15px;">📊 Data Sources (Where)</h2>
+                <p style="text-align: center; font-size: 1.1em;">
+                    Where your data comes from matters
                 </p>
             </div>
 
@@ -557,219 +376,303 @@
                 <div class="example-card" style="border-left-color: #f093fb;">
                     <h3>🎤 Primary Research</h3>
                     <p><strong>Definition:</strong> New data collected to answer your specific question<br>
-                    <strong>Qualitative:</strong> Focus groups, interviews, observation (depth & understanding)<br>
-                    <strong>Quantitative:</strong> Surveys, experiments (measurement & generalization)<br>
-                    <strong>When:</strong> When secondary research isn't enough</p>
+                    <strong>Advantages:</strong> Exactly what you need, current, fits your objectives<br>
+                    <strong>Disadvantages:</strong> More time-consuming and expensive<br>
+                    <strong>Methods:</strong> Surveys, interviews, focus groups, experiments, observation</p>
                 </div>
             </div>
         </div>
 
-        <div id="game" class="content-section">
-            <div class="game-container">
-                <div class="instructions">
-                    <h3>🎮 Research Process Challenge</h3>
-                    <ul style="margin: 15px 0; padding-left: 20px;">
-                        <li>Read each scenario carefully</li>
-                        <li>Click to categorize each scenario</li>
-                        <li>Click multiple times to cycle through options</li>
-                        <li>Try to get all 15 scenarios correct!</li>
-                    </ul>
-                </div>
-
-                <div class="category-legend">
-                    <div class="legend-item legend-exploratory">🌟 Exploratory</div>
-                    <div class="legend-item legend-descriptive">📊 Descriptive</div>
-                    <div class="legend-item legend-causal">⚗️ Causal</div>
-                    <div class="legend-item legend-secondary">📁 Secondary</div>
-                    <div class="legend-item legend-primary">🎤 Primary</div>
-                </div>
-
-                <div class="timer" id="timer">Time: 0:00</div>
+        <div id="game1" class="tab-content">
+            <div class="game-area">
+                <h3>🎮 Challenge 1: Primary vs Secondary Data Sources</h3>
+                <p><strong>Instructions:</strong> Click each scenario to toggle between Primary and Secondary. Primary = new data for your research. Secondary = existing data from others.</p>
                 
-                <div id="scenarios-container">
-                    <!-- Scenarios will be generated here -->
+                <div class="legend">
+                    <div class="legend-item" style="background: linear-gradient(135deg, #f093fb, #f5576c);">🎤 Primary Research</div>
+                    <div class="legend-item" style="background: linear-gradient(135deg, #56ab2f, #a8e6cf);">📁 Secondary Research</div>
                 </div>
 
-                <div style="text-align: center; margin: 30px 0;">
-                    <button class="btn btn-primary" onclick="startGame()">🚀 Start New Game</button>
-                    <button class="btn btn-success" onclick="checkAnswers()">✅ Check My Answers</button>
-                    <button class="btn" onclick="resetGame()" style="background: #95a5a6; color: white;">🔄 Reset</button>
+                <div class="timer" id="timer1">Time: 0:00</div>
+                
+                <div id="game1-scenarios"></div>
+
+                <div class="game-controls">
+                    <button class="btn btn-primary" onclick="startGame1()">🚀 Start Game</button>
+                    <button class="btn btn-success" onclick="checkGame1()">✅ Check Answers</button>
+                    <button class="btn btn-secondary" onclick="resetGame1()">🔄 Reset</button>
                 </div>
 
-                <div class="results" id="results">
-                    <div class="score" id="score">Score: 0/15</div>
-                    <div id="feedback"></div>
+                <div class="results" id="results1">
+                    <div class="score" id="score1"></div>
+                    <div id="feedback1"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="game2" class="tab-content">
+            <div class="game-area">
+                <h3>🎯 Challenge 2: Research Types</h3>
+                <p><strong>Instructions:</strong> Click each scenario to cycle through Exploratory → Descriptive → Causal. Think about the PURPOSE of each research.</p>
+                
+                <div class="legend">
+                    <div class="legend-item" style="background: linear-gradient(135deg, #4ecdc4, #44a08d);">🌟 Exploratory</div>
+                    <div class="legend-item" style="background: linear-gradient(135deg, #fa709a, #fee140);">📊 Descriptive</div>
+                    <div class="legend-item" style="background: linear-gradient(135deg, #667eea, #764ba2);">⚗️ Causal</div>
+                </div>
+
+                <div class="timer" id="timer2">Time: 0:00</div>
+                
+                <div id="game2-scenarios"></div>
+
+                <div class="game-controls">
+                    <button class="btn btn-primary" onclick="startGame2()">🚀 Start Game</button>
+                    <button class="btn btn-success" onclick="checkGame2()">✅ Check Answers</button>
+                    <button class="btn btn-secondary" onclick="resetGame2()">🔄 Reset</button>
+                </div>
+
+                <div class="results" id="results2">
+                    <div class="score" id="score2"></div>
+                    <div id="feedback2"></div>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        let gameStarted = false;
-        let startTime;
-        let timerInterval;
-        let playerAnswers = {};
+        // Game state
+        let game1Active = false;
+        let game2Active = false;
+        let game1Timer = null;
+        let game2Timer = null;
+        let game1Start = 0;
+        let game2Start = 0;
+        let game1Answers = {};
+        let game2Answers = {};
 
-        const scenarios = [
-            // Exploratory Research
-            { id: 1, text: "🌟 Starbucks sends teams to observe café culture in a new country before opening stores", correct: "exploratory", explanation: "Exploratory research is used when you don't know much about the problem yet - getting familiar with the territory" },
-            { id: 2, text: "🎤 A streaming service conducts focus groups to understand why people cancel subscriptions", correct: "exploratory", explanation: "Focus groups are qualitative exploratory research to understand motivations and perceptions" },
-            { id: 3, text: "🔍 A company interviews customers to learn about their shopping habits without any preconceived ideas", correct: "exploratory", explanation: "Open-ended interviews without hypotheses are classic exploratory research" },
-            
-            // Descriptive Research  
-            { id: 4, text: "📊 Nike surveys 5,000 customers to measure what percentage buy shoes for style vs. performance", correct: "descriptive", explanation: "Descriptive research measures 'what' and 'how much' - quantifying known variables" },
-            { id: 5, text: "📈 A bank surveys customers to determine satisfaction ratings across different service categories", correct: "descriptive", explanation: "Measuring satisfaction levels is descriptive research - describing current state" },
-            { id: 6, text: "📋 A retailer counts how many customers visit different store sections during peak hours", correct: "descriptive", explanation: "Counting and measuring observable behaviors is descriptive research" },
-            
-            // Causal Research
-            { id: 7, text: "⚗️ Amazon A/B tests two checkout designs to see which increases conversion rates", correct: "causal", explanation: "A/B testing is causal research - testing cause-and-effect relationships through controlled experiments" },
-            { id: 8, text: "🧪 Netflix tests different thumbnail images to measure which ones increase click-through rates", correct: "causal", explanation: "Testing variables to measure actual impact on behavior is causal research" },
-            { id: 9, text: "🔬 A restaurant experiments with different pricing strategies to see which generates more revenue", correct: "causal", explanation: "Experimental design to prove cause-and-effect relationships between price and revenue" },
-            
-            // Secondary Research
-            { id: 10, text: "📁 Tesla reviews existing industry reports on electric vehicle adoption trends", correct: "secondary", explanation: "Industry reports are secondary research - data collected by others for different purposes" },
-            { id: 11, text: "📊 A company analyzes their own CRM database to understand customer purchase patterns", correct: "secondary", explanation: "Internal company data is secondary research - already collected data being used for new purpose" },
-            { id: 12, text: "📰 Coca-Cola monitors social media mentions and sentiment using online tools", correct: "secondary", explanation: "Social media monitoring uses existing online data - a form of non-traditional secondary research" },
-            
-            // Primary Research
-            { id: 13, text: "🎤 A car manufacturer conducts one-on-one interviews with recent buyers about their decision process", correct: "primary", explanation: "Conducting new interviews specifically for your research question is primary research" },
-            { id: 14, text: "📋 A hotel chain creates and distributes a custom survey to measure guest satisfaction", correct: "primary", explanation: "Creating new surveys to collect specific data is primary research" },
-            { id: 15, text: "👀 Researchers observe shoppers in stores to understand their actual buying behavior", correct: "primary", explanation: "Direct observation to collect new data for your specific research is primary research" }
+        // Data
+        const scenarios1 = [
+            { id: 1, text: "📁 A company analyzes their own CRM database to understand customer purchase patterns", correct: "secondary", explanation: "Internal company data is secondary research - existing data being used for a new purpose" },
+            { id: 2, text: "🎤 A hotel chain creates and sends out a custom survey to measure guest satisfaction", correct: "primary", explanation: "Creating new surveys specifically for your research question is primary research" },
+            { id: 3, text: "📊 Tesla reviews existing industry reports on electric vehicle adoption trends", correct: "secondary", explanation: "Industry reports are secondary data - collected by others for different purposes" },
+            { id: 4, text: "👀 Researchers observe shoppers in stores to understand their actual buying behavior", correct: "primary", explanation: "Direct observation to collect new data for your specific research is primary research" },
+            { id: 5, text: "📰 Coca-Cola monitors social media mentions and sentiment using online tracking tools", correct: "secondary", explanation: "Social media data already exists - monitoring it is secondary research" },
+            { id: 6, text: "🎤 A car manufacturer conducts one-on-one interviews with recent buyers", correct: "primary", explanation: "Conducting new interviews specifically for your research question is primary research" },
+            { id: 7, text: "📈 A startup uses government census data to understand demographic trends", correct: "secondary", explanation: "Government census data is secondary research - official statistics collected by others" },
+            { id: 8, text: "🔍 A restaurant sends mystery shoppers to experience their service", correct: "primary", explanation: "Mystery shopping creates new data specifically for your research objectives" }
         ];
 
-        function showSection(section) {
-            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
-            document.getElementById(section).classList.add('active');
+        const scenarios2 = [
+            { id: 1, text: "🌟 Starbucks sends teams to observe café culture in a new country before opening stores", correct: "exploratory", explanation: "Exploratory research - getting familiar with unknown territory without preconceived hypotheses" },
+            { id: 2, text: "📊 Nike surveys 5,000 customers to measure what percentage buy shoes for style vs. performance", correct: "descriptive", explanation: "Descriptive research - measuring and quantifying known variables" },
+            { id: 3, text: "⚗️ Amazon A/B tests two checkout designs to see which increases conversion rates", correct: "causal", explanation: "Causal research - controlled experiment testing cause-and-effect relationships" },
+            { id: 4, text: "🎤 A streaming service conducts focus groups to understand why people cancel subscriptions", correct: "exploratory", explanation: "Exploratory research - using qualitative methods to understand motivations" },
+            { id: 5, text: "📈 A bank surveys customers to determine satisfaction ratings across service categories", correct: "descriptive", explanation: "Descriptive research - measuring and describing current state" },
+            { id: 6, text: "🧪 Netflix tests different thumbnail images to measure click-through rates", correct: "causal", explanation: "Causal research - experimenting to prove what causes changes in behavior" },
+            { id: 7, text: "🔍 A company interviews customers about shopping habits without preconceived ideas", correct: "exploratory", explanation: "Exploratory research - open-ended investigation to learn what's happening" },
+            { id: 8, text: "📋 A retailer counts customers visiting different store sections during peak hours", correct: "descriptive", explanation: "Descriptive research - measuring and describing observable behavior patterns" },
+            { id: 9, text: "🔬 A restaurant experiments with different menu layouts to see which generates more revenue", correct: "causal", explanation: "Causal research - controlled testing to prove cause-and-effect relationships" },
+            { id: 10, text: "📊 A fitness app surveys users to measure workout sessions completed per week", correct: "descriptive", explanation: "Descriptive research - quantifying current usage patterns and behaviors" }
+        ];
+
+        // Tab navigation
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
             
-            if (section === 'game' && !gameStarted) {
-                generateScenarios();
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            // Initialize games
+            if (tabName === 'game1' && !document.getElementById('game1-scenarios').hasChildNodes()) {
+                setupGame1();
+            }
+            if (tabName === 'game2' && !document.getElementById('game2-scenarios').hasChildNodes()) {
+                setupGame2();
             }
         }
 
-        function generateScenarios() {
-            const container = document.getElementById('scenarios-container');
-            const shuffled = [...scenarios].sort(() => Math.random() - 0.5);
-            
+        // Game 1 Functions
+        function setupGame1() {
+            const container = document.getElementById('game1-scenarios');
             container.innerHTML = '';
-            shuffled.forEach(scenario => {
-                const card = document.createElement('div');
-                card.className = 'scenario-card';
-                card.innerHTML = `
-                    <h4>Scenario ${scenario.id}</h4>
-                    <p>${scenario.text}</p>
-                    <small>Click to cycle: 🌟 Exploratory → 📊 Descriptive → ⚗️ Causal → 📁 Secondary → 🎤 Primary</small>
-                `;
-                card.onclick = () => selectAnswer(scenario.id, card);
-                container.appendChild(card);
+            
+            scenarios1.forEach(scenario => {
+                const div = document.createElement('div');
+                div.className = 'scenario';
+                div.innerHTML = `<h4>Scenario ${scenario.id}</h4><p>${scenario.text}</p><small>Click to toggle: Primary ↔ Secondary</small>`;
+                div.onclick = () => toggleGame1(scenario.id, div);
+                container.appendChild(div);
             });
         }
 
-        function selectAnswer(scenarioId, card) {
-            if (!gameStarted) return;
+        function toggleGame1(id, element) {
+            if (!game1Active) return;
             
-            const categories = ['exploratory', 'descriptive', 'causal', 'secondary', 'primary'];
-            let currentIndex = -1;
-            
-            // Find current selection
-            categories.forEach((cat, index) => {
-                if (card.classList.contains(`selected-${cat}`)) {
-                    currentIndex = index;
-                    card.classList.remove(`selected-${cat}`);
-                }
-            });
-            
-            // Move to next category or start over
-            const nextIndex = (currentIndex + 1) % categories.length;
-            const nextCategory = categories[nextIndex];
-            
-            card.classList.add(`selected-${nextCategory}`);
-            playerAnswers[scenarioId] = nextCategory;
+            if (element.classList.contains('primary')) {
+                element.className = 'scenario secondary';
+                game1Answers[id] = 'secondary';
+            } else if (element.classList.contains('secondary')) {
+                element.className = 'scenario primary';
+                game1Answers[id] = 'primary';
+            } else {
+                element.className = 'scenario primary';
+                game1Answers[id] = 'primary';
+            }
         }
 
-        function startGame() {
-            gameStarted = true;
-            playerAnswers = {};
-            startTime = Date.now();
-            document.getElementById('results').classList.remove('show');
+        function startGame1() {
+            game1Active = true;
+            game1Answers = {};
+            game1Start = Date.now();
+            document.getElementById('results1').classList.remove('show');
             
-            // Reset all cards
-            document.querySelectorAll('.scenario-card').forEach(card => {
-                card.className = 'scenario-card';
+            // Reset scenarios
+            document.querySelectorAll('#game1-scenarios .scenario').forEach(el => {
+                el.className = 'scenario';
             });
             
             // Start timer
-            timerInterval = setInterval(updateTimer, 1000);
-            generateScenarios();
+            game1Timer = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - game1Start) / 1000);
+                const mins = Math.floor(elapsed / 60);
+                const secs = elapsed % 60;
+                document.getElementById('timer1').textContent = `Time: ${mins}:${secs.toString().padStart(2, '0')}`;
+            }, 1000);
         }
 
-        function updateTimer() {
-            if (!gameStarted) return;
-            const elapsed = Math.floor((Date.now() - startTime) / 1000);
-            const minutes = Math.floor(elapsed / 60);
-            const seconds = elapsed % 60;
-            document.getElementById('timer').textContent = `Time: ${minutes}:${seconds.toString().padStart(2, '0')}`;
-        }
-
-        function checkAnswers() {
-            if (!gameStarted) {
-                alert('Please start a game first!');
+        function checkGame1() {
+            if (!game1Active) {
+                alert('Start the game first!');
                 return;
             }
             
-            clearInterval(timerInterval);
-            gameStarted = false;
+            game1Active = false;
+            clearInterval(game1Timer);
             
             let correct = 0;
-            let feedback = '<h3>📊 Detailed Results:</h3>';
+            let feedback = '<h4>Results:</h4>';
             
-            scenarios.forEach(scenario => {
-                const userAnswer = playerAnswers[scenario.id];
+            scenarios1.forEach(scenario => {
+                const userAnswer = game1Answers[scenario.id];
                 const isCorrect = userAnswer === scenario.correct;
                 if (isCorrect) correct++;
                 
-                const categoryNames = {
-                    'exploratory': '🌟 Exploratory',
-                    'descriptive': '📊 Descriptive', 
-                    'causal': '⚗️ Causal',
-                    'secondary': '📁 Secondary',
-                    'primary': '🎤 Primary'
-                };
+                feedback += `<div style="margin: 10px 0; padding: 10px; border-radius: 5px; ${isCorrect ? 'background: #d4edda;' : 'background: #f8d7da;'}">
+                    <strong>Scenario ${scenario.id}:</strong> ${isCorrect ? '✅' : '❌'}<br>
+                    Your answer: ${userAnswer || 'None'} | Correct: ${scenario.correct}<br>
+                    <small>${scenario.explanation}</small>
+                </div>`;
+            });
+            
+            const percentage = Math.round((correct / scenarios1.length) * 100);
+            document.getElementById('score1').textContent = `Score: ${correct}/${scenarios1.length} (${percentage}%)`;
+            document.getElementById('feedback1').innerHTML = feedback;
+            document.getElementById('results1').classList.add('show');
+        }
+
+        function resetGame1() {
+            game1Active = false;
+            game1Answers = {};
+            clearInterval(game1Timer);
+            document.getElementById('timer1').textContent = 'Time: 0:00';
+            document.getElementById('results1').classList.remove('show');
+            document.querySelectorAll('#game1-scenarios .scenario').forEach(el => {
+                el.className = 'scenario';
+            });
+        }
+
+        // Game 2 Functions
+        function setupGame2() {
+            const container = document.getElementById('game2-scenarios');
+            container.innerHTML = '';
+            
+            scenarios2.forEach(scenario => {
+                const div = document.createElement('div');
+                div.className = 'scenario';
+                div.innerHTML = `<h4>Scenario ${scenario.id}</h4><p>${scenario.text}</p><small>Click to cycle: Exploratory → Descriptive → Causal</small>`;
+                div.onclick = () => cycleGame2(scenario.id, div);
+                container.appendChild(div);
+            });
+        }
+
+        function cycleGame2(id, element) {
+            if (!game2Active) return;
+            
+            if (element.classList.contains('exploratory')) {
+                element.className = 'scenario descriptive';
+                game2Answers[id] = 'descriptive';
+            } else if (element.classList.contains('descriptive')) {
+                element.className = 'scenario causal';
+                game2Answers[id] = 'causal';
+            } else {
+                element.className = 'scenario exploratory';
+                game2Answers[id] = 'exploratory';
+            }
+        }
+
+        function startGame2() {
+            game2Active = true;
+            game2Answers = {};
+            game2Start = Date.now();
+            document.getElementById('results2').classList.remove('show');
+            
+            // Reset scenarios
+            document.querySelectorAll('#game2-scenarios .scenario').forEach(el => {
+                el.className = 'scenario';
+            });
+            
+            // Start timer
+            game2Timer = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - game2Start) / 1000);
+                const mins = Math.floor(elapsed / 60);
+                const secs = elapsed % 60;
+                document.getElementById('timer2').textContent = `Time: ${mins}:${secs.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        function checkGame2() {
+            if (!game2Active) {
+                alert('Start the game first!');
+                return;
+            }
+            
+            game2Active = false;
+            clearInterval(game2Timer);
+            
+            let correct = 0;
+            let feedback = '<h4>Results:</h4>';
+            
+            scenarios2.forEach(scenario => {
+                const userAnswer = game2Answers[scenario.id];
+                const isCorrect = userAnswer === scenario.correct;
+                if (isCorrect) correct++;
                 
-                feedback += `
-                    <div style="margin: 15px 0; padding: 15px; border-radius: 10px; ${isCorrect ? 'background: #d4edda; border-left: 4px solid #28a745;' : 'background: #f8d7da; border-left: 4px solid #dc3545;'}">
-                        <strong>Scenario ${scenario.id}:</strong> ${isCorrect ? '✅' : '❌'}<br>
-                        ${scenario.text}<br>
-                        <em>Your answer: ${userAnswer ? categoryNames[userAnswer] : 'No answer'} | Correct: ${categoryNames[scenario.correct]}</em><br>
-                        <small>${scenario.explanation}</small>
-                    </div>
-                `;
+                feedback += `<div style="margin: 10px 0; padding: 10px; border-radius: 5px; ${isCorrect ? 'background: #d4edda;' : 'background: #f8d7da;'}">
+                    <strong>Scenario ${scenario.id}:</strong> ${isCorrect ? '✅' : '❌'}<br>
+                    Your answer: ${userAnswer || 'None'} | Correct: ${scenario.correct}<br>
+                    <small>${scenario.explanation}</small>
+                </div>`;
             });
             
-            const percentage = Math.round((correct / scenarios.length) * 100);
-            let grade = '';
-            if (percentage >= 90) grade = '🏆 Research Expert!';
-            else if (percentage >= 80) grade = '🥈 Great Understanding!';
-            else if (percentage >= 70) grade = '🥉 Good Knowledge!';
-            else grade = '📚 Keep Studying the Process!';
-            
-            document.getElementById('score').innerHTML = `Score: ${correct}/${scenarios.length} (${percentage}%) ${grade}`;
-            document.getElementById('feedback').innerHTML = feedback;
-            document.getElementById('results').classList.add('show');
+            const percentage = Math.round((correct / scenarios2.length) * 100);
+            document.getElementById('score2').textContent = `Score: ${correct}/${scenarios2.length} (${percentage}%)`;
+            document.getElementById('feedback2').innerHTML = feedback;
+            document.getElementById('results2').classList.add('show');
         }
 
-        function resetGame() {
-            gameStarted = false;
-            playerAnswers = {};
-            clearInterval(timerInterval);
-            document.getElementById('timer').textContent = 'Time: 0:00';
-            document.getElementById('results').classList.remove('show');
-            document.querySelectorAll('.scenario-card').forEach(card => {
-                card.className = 'scenario-card';
+        function resetGame2() {
+            game2Active = false;
+            game2Answers = {};
+            clearInterval(game2Timer);
+            document.getElementById('timer2').textContent = 'Time: 0:00';
+            document.getElementById('results2').classList.remove('show');
+            document.querySelectorAll('#game2-scenarios .scenario').forEach(el => {
+                el.className = 'scenario';
             });
         }
-
-        // Initialize
-        showSection('process');
     </script>
 </body>
 </html>
